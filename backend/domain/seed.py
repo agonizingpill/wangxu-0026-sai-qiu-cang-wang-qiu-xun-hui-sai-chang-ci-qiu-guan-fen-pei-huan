@@ -30,7 +30,8 @@ def seed(conn):
         INSERT INTO unopened_certificates(can_code,witness_ref,witnessed_at,intact,inspected_by) VALUES
           ('CAN-101','SEAL-101','2026-11-20T10:00:00+08:00',true,'operator'),
           ('CAN-102','SEAL-102','2026-11-20T10:02:00+08:00',true,'operator'),
-          ('CAN-104','SEAL-104','2026-11-20T10:04:00+08:00',true,'operator')
+          ('CAN-104','SEAL-104','2026-11-20T10:04:00+08:00',true,'operator'),
+          ('CAN-105','SEAL-105','2026-11-20T10:06:00+08:00',true,'operator')
         ON CONFLICT(can_code) DO NOTHING
         """
     )

@@ -22,4 +22,6 @@ def require_certificate(conn, code, warmup):
     row = conn.execute("SELECT * FROM unopened_certificates WHERE can_code=%s", (code,)).fetchone()
     if row is None or not row["intact"] or row["witnessed_at"] > warmup:
         raise DomainError(409, "An intact unopened-can certificate before the match is required")
+    if row["intent"] != "match_issue":
+        raise DomainError(409, "This can's seal evidence was consumed by lab sampling, not match issue")
     return row
